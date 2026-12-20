@@ -1,0 +1,152 @@
+{
+ "format": "komahime-tsume-v1",
+ "note": "tools/gen_tsume.mjs で自動生成（本作オリジナル）",
+ "puzzles": [
+  {
+   "id": "T01",
+   "ply": 1,
+   "sfen": "4k4/2+R2p3/9/9/9/9/9/9/9 b Gr2b3g4s4n4l17p 1",
+   "answer": [
+    "G*5b"
+   ]
+  },
+  {
+   "id": "T02",
+   "ply": 1,
+   "sfen": "7k1/5+B3/7Sl/9/9/9/9/9/9 b Rrb4g3s4n3l18p 1",
+   "answer": [
+    "R*3a"
+   ]
+  },
+  {
+   "id": "T03",
+   "ply": 1,
+   "sfen": "6k2/5s3/6+Bl1/8L/9/9/9/9/9 b S2rb4g2s4n2l18p 1",
+   "answer": [
+    "S*3b"
+   ]
+  },
+  {
+   "id": "T04",
+   "ply": 1,
+   "sfen": "5kp2/4n4/4S2+R1/9/9/9/9/9/9 b RS2b4g2s3n4l17p 1",
+   "answer": [
+    "S*4b"
+   ]
+  },
+  {
+   "id": "T05",
+   "ply": 1,
+   "sfen": "5k3/4l2+R1/5p3/9/9/9/9/9/9 b R2b4g4s4n3l17p 1",
+   "answer": [
+    "R*3a"
+   ]
+  },
+  {
+   "id": "T06",
+   "ply": 3,
+   "sfen": "6k2/5g3/6B2/7+R1/9/9/9/9/9 b Srb3g3s4n4l18p 1",
+   "answer": [
+    "2d2b",
+    "3a4a",
+    "2b4b"
+   ]
+  },
+  {
+   "id": "T07",
+   "ply": 3,
+   "sfen": "8k/8p/7pS/7L1/9/9/9/9/9 b B2rb4g3s4n3l16p 1",
+   "answer": [
+    "B*3c",
+    "1a2a",
+    "3c2b+"
+   ]
+  },
+  {
+   "id": "T08",
+   "ply": 3,
+   "sfen": "5k3/5n3/6p2/3P+B4/9/9/9/9/9 b RGrb3g4s3n4l16p 1",
+   "answer": [
+    "R*3a",
+    "4a5b",
+    "6d6c+"
+   ]
+  },
+  {
+   "id": "T09",
+   "ply": 3,
+   "sfen": "8k/8p/7ln/6N2/9/9/9/9/9 b 2B2r4g4s2n3l17p 1",
+   "answer": [
+    "B*3c",
+    "1a2a",
+    "3c2b+"
+   ]
+  },
+  {
+   "id": "T10",
+   "ply": 3,
+   "sfen": "5k3/4g4/6+B2/9/9/9/9/9/9 b BL2r3g4s4n3l18p 1",
+   "answer": [
+    "B*2c",
+    "4a3a",
+    "3c3b"
+   ]
+  },
+  {
+   "id": "T11",
+   "ply": 3,
+   "sfen": "8k/6Gp1/8p/9/9/9/9/9/9 b RNr2b3g4s3n4l16p 1",
+   "answer": [
+    "R*2a",
+    "1a1b",
+    "2a2b+"
+   ]
+  },
+  {
+   "id": "T12",
+   "ply": 3,
+   "sfen": "2B1k4/2+Rl5/9/9/9/9/9/9/9 b BSr4g3s4n3l18p 1",
+   "answer": [
+    "7b6b",
+    "5a4a",
+    "S*3b"
+   ]
+  },
+  {
+   "id": "T13",
+   "ply": 5,
+   "sfen": "5nk2/5n1g1/7+R1/6+P2/9/9/9/9/9 b Sr2b3g3s2n4l17p 1",
+   "answer": [
+    "2c2b",
+    "3a2b",
+    "S*2c",
+    "2b1c",
+    "G*1b"
+   ]
+  },
+  {
+   "id": "T14",
+   "ply": 5,
+   "sfen": "6k2/5p3/5gSp1/6G2/9/9/9/9/9 b 2R2b2g3s4n4l16p 1",
+   "answer": [
+    "R*5a",
+    "L*4a",
+    "R*3b",
+    "3a2a",
+    "3b2b+"
+   ]
+  },
+  {
+   "id": "T15",
+   "ply": 5,
+   "sfen": "7k1/8l/9/7P+B/9/9/9/9/9 b 2S2rb4g2s4n3l17p 1",
+   "answer": [
+    "S*2b",
+    "2a2b",
+    "2d2c+",
+    "2b1a",
+    "S*2b"
+   ]
+  }
+ ]
+}

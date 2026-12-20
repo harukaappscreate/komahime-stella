@@ -1,0 +1,4 @@
+{
+  "_comment": "定跡ファイル一覧。komahime-book-v1 (.json) または やねうら王 定跡DBテキスト形式 (.db) を追加できます。",
+  "files": ["book_komahime.json"]
+}

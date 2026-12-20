@@ -1,0 +1,91 @@
+/* ============================================================
+   演出（カットイン・大文字・VS・スキル・フラッシュ）
+   ============================================================ */
+#fx-layer { position: fixed; inset: 0; z-index: 600; pointer-events: none; overflow: hidden; }
+#fx-layer > * { pointer-events: auto; }
+#fx-layer > .fx-flash, #fx-layer > .fx-star, #fx-layer > .fx-burst, #fx-layer > .fx-bigtext { pointer-events: none; }
+
+.fx-flash { position: absolute; inset: 0; animation: flashAnim ease-out forwards; mix-blend-mode: screen; }
+@keyframes flashAnim { from { opacity: .9; } to { opacity: 0; } }
+
+/* 大文字 */
+.fx-bigtext { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fx-bigtext-main { font-family: var(--font-deco); font-size: clamp(4rem, 20vw, 10rem); font-weight: 700; line-height: 1; -webkit-text-stroke: 4px var(--stroke, #ff3b7a); paint-order: stroke fill; text-shadow: 0 0 30px var(--stroke), 0 8px 0 rgba(0,0,0,.35); letter-spacing: .05em; }
+.fx-bigtext.small .fx-bigtext-main { font-size: clamp(2.4rem, 11vw, 5.5rem); -webkit-text-stroke-width: 3px; }
+.fx-bigtext-main span { display: inline-block; animation: slam .45s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes slam { from { transform: scale(3) rotate(-8deg); opacity: 0; filter: blur(6px); } }
+.fx-bigtext-sub { margin-top: 10px; font-weight: 900; font-size: clamp(.9rem, 3vw, 1.3rem); background: rgba(0,0,0,.55); padding: 6px 18px; border-radius: 99px; animation: pop .4s .2s both; }
+.fx-bigtext.out { animation: fadeUp .25s forwards; }
+@keyframes fadeUp { to { opacity: 0; transform: translateY(-20px) scale(1.05); } }
+
+/* カットイン */
+.fx-cutin { position: absolute; inset: 0; display: flex; align-items: center; background: rgba(0,0,0,.25); animation: fadeIn .15s both; }
+@keyframes fadeIn { from { opacity: 0; } }
+.fx-cutin-band { position: relative; width: 100%; height: clamp(170px, 34vh, 300px); background: linear-gradient(100deg, var(--c1), color-mix(in srgb, var(--c1) 50%, #1a0b3a) 60%, var(--c1)); transform: skewY(-6deg); overflow: hidden; box-shadow: 0 0 0 6px rgba(255,255,255,.85), 0 0 60px var(--c1); animation: bandIn .35s cubic-bezier(.2,1.2,.3,1) both; }
+.fx-cutin.from-right .fx-cutin-band { transform: skewY(6deg); }
+@keyframes bandIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.fx-cutin.from-right .fx-cutin-band { animation-name: bandInR; }
+@keyframes bandInR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+.fx-speedlines { position: absolute; inset: -20%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 18px, rgba(255,255,255,.35) 18px 20px, rgba(255,255,255,0) 20px 44px); animation: lines .25s linear infinite; }
+@keyframes lines { to { transform: translateX(-44px); } }
+.fx-cutin.from-right .fx-speedlines { animation-direction: reverse; }
+.fx-cutin-portrait { --fy: .47; position: absolute; top: -12%; bottom: -12%; left: 2%; width: min(46%, 560px); transform: skewY(6deg); animation: slideIn .45s .05s cubic-bezier(.2,1.2,.3,1) both; }
+.fx-cutin.from-right .fx-cutin-portrait { left: auto; right: 2%; transform: skewY(-6deg); animation-name: slideInR; }
+@keyframes slideIn { from { transform: skewY(6deg) translateX(-60%); opacity: 0; } }
+@keyframes slideInR { from { transform: skewY(-6deg) translateX(60%); opacity: 0; } }
+/* 顔（目の高さ = 画像高さ × --fy）が帯の中央に来るように配置 */
+.fx-cutin-img { position: absolute; left: 50%; height: 180%; width: auto; max-width: none; top: calc(50% - var(--fy) * 180%); transform: translateX(-50%); filter: drop-shadow(0 0 16px rgba(255,255,255,.8)); }
+.fx-cutin-text { position: absolute; right: 5%; top: 50%; transform: translateY(-50%) skewY(6deg); text-align: right; max-width: 58%; }
+.fx-cutin.from-right .fx-cutin-text { right: auto; left: 5%; text-align: left; transform: translateY(-50%) skewY(-6deg); }
+.fx-cutin-title { font-family: var(--font-deco); font-size: clamp(2.2rem, 9vw, 5rem); color: #fff; -webkit-text-stroke: 3px rgba(0,0,0,.6); paint-order: stroke fill; text-shadow: 0 0 20px #fff, 0 0 40px var(--c2); animation: slam .4s .15s cubic-bezier(.2,1.6,.4,1) both; line-height: 1.05; }
+.fx-cutin-line { font-weight: 900; font-size: clamp(.9rem, 2.8vw, 1.3rem); color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7); margin-top: 6px; animation: fadeIn .3s .3s both; }
+.fx-cutin-name { font-size: .8rem; opacity: .9; margin-top: 4px; letter-spacing: .1em; }
+.fx-cutin.out { animation: fadeOut .3s forwards; }
+.fx-cutin.out .fx-cutin-band { transition: transform .3s; transform: skewY(-6deg) translateX(110%); }
+.fx-cutin.from-right.out .fx-cutin-band { transform: skewY(6deg) translateX(-110%); }
+@keyframes fadeOut { to { opacity: 0; } }
+.fx-cutin-win .fx-cutin-band { background: linear-gradient(100deg, #ffe38a, var(--c1) 50%, #ffe38a); }
+.fx-cutin-promote .fx-cutin-band { background: linear-gradient(100deg, #ff9ad8, var(--c1) 50%, #ffe38a); }
+
+/* スキル */
+.fx-skill { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; animation: fadeIn .2s both; }
+.fx-skill-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c2) 70%, transparent), color-mix(in srgb, var(--c1) 80%, #0a0520) 70%); }
+.fx-skill-rays { position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0 5deg, transparent 5deg 14deg); animation: spin 6s linear infinite; }
+.fx-skill-portrait { position: absolute; bottom: 0; height: 90%; animation: skillUp .6s cubic-bezier(.2,1.2,.3,1) both; opacity: .95; }
+@keyframes skillUp { from { transform: translateY(40%) scale(.9); opacity: 0; } }
+.fx-skill-img { height: 100%; filter: drop-shadow(0 0 30px #fff); }
+.fx-skill-name { position: relative; font-family: var(--font-deco); font-size: clamp(2.4rem, 10vw, 5.5rem); color: #fff; -webkit-text-stroke: 3px var(--c1); paint-order: stroke fill; text-shadow: 0 0 30px #fff, 0 0 60px var(--c1); animation: slam .5s .25s cubic-bezier(.2,1.6,.4,1) both; margin-top: 30vh; text-align: center; }
+.fx-skill-desc { position: relative; font-weight: 900; background: rgba(0,0,0,.55); padding: 8px 20px; border-radius: 99px; margin-top: 10px; animation: pop .4s .45s both; }
+.fx-skill.out { animation: fadeOut .35s forwards; }
+
+/* VS */
+.fx-vs { position: absolute; inset: 0; display: flex; background: #0a0520; animation: fadeIn .2s both; }
+.fx-vs-side { position: relative; flex: 1; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(160deg, var(--c1), color-mix(in srgb, var(--c1) 30%, #0a0520)); }
+.fx-vs-side.left { clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); animation: vsL .6s cubic-bezier(.2,1.2,.3,1) both; }
+.fx-vs-side.right { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); margin-left: -6%; animation: vsR .6s cubic-bezier(.2,1.2,.3,1) both; }
+@keyframes vsL { from { transform: translateX(-100%); } } @keyframes vsR { from { transform: translateX(100%); } }
+.fx-vs-img { height: 88%; filter: drop-shadow(0 0 20px rgba(255,255,255,.6)); }
+.fx-vs-name { position: absolute; bottom: 10%; left: 0; right: 0; text-align: center; font-weight: 900; font-size: clamp(.85rem, 2.6vw, 1.3rem); background: rgba(0,0,0,.55); padding: 8px; }
+.fx-vs-mark { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font-family: var(--font-deco); font-size: clamp(4rem, 18vw, 9rem); color: #fff; -webkit-text-stroke: 4px #ff3b7a; paint-order: stroke fill; text-shadow: 0 0 40px #ff3b7a; animation: slam .5s .45s cubic-bezier(.2,1.6,.4,1) both; }
+.fx-vs-rule { position: absolute; top: calc(8% + var(--safe-top)); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.6); padding: 8px 20px; border-radius: 99px; font-weight: 900; white-space: nowrap; font-size: clamp(.75rem, 2.4vw, 1rem); animation: pop .4s .7s both; }
+.fx-vs.out { animation: fadeOut .4s forwards; }
+@media (max-aspect-ratio: 1/1) { .fx-vs { flex-direction: column; } .fx-vs-side.left { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); } .fx-vs-side.right { clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); margin: -8% 0 0; } .fx-vs-mark { top: 50%; } .fx-vs-img { height: 96%; } }
+
+/* 集中線バースト */
+.fx-burst { position: absolute; inset: -30%; background: repeating-conic-gradient(from 0deg, transparent 0 4deg, color-mix(in srgb, var(--c) 70%, transparent) 4deg 5deg); mask: radial-gradient(circle, transparent 25%, #000 60%); -webkit-mask: radial-gradient(circle, transparent 25%, #000 60%); animation: burstFx .7s ease-out forwards; }
+@keyframes burstFx { from { opacity: 1; transform: scale(1.3) rotate(0); } to { opacity: 0; transform: scale(1) rotate(8deg); } }
+
+/* キラキラ */
+.fx-star { position: absolute; top: -30px; animation: fall 2.6s ease-in forwards; text-shadow: 0 0 10px currentColor; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .2; } }
+
+/* 演出控えめ */
+body[data-fx="low"] .home-partner { animation: none; }
+body[data-fx="low"] .kcard-holo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fx-speedlines, .go-rays, .fx-skill-rays { animation: none; } }
+@media (max-width: 600px) {
+  .fx-cutin-portrait { width: 52%; }
+  .fx-cutin-text { max-width: 44%; }
+  .fx-cutin-title { font-size: clamp(1.6rem, 9vw, 2.4rem); }
+  .fx-cutin-line { font-size: .78rem; }
+}

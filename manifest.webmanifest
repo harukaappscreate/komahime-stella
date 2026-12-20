@@ -1,0 +1,10 @@
+{
+  "name": "駒姫ステラ -KOMAHIME STELLA-",
+  "short_name": "駒姫ステラ",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#140d2e",
+  "theme_color": "#2a1d5c",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,39 @@
+{
+  "_comment": "カード定義。画像: assets/images/cards/<id>.png（無ければキャラ立ち絵→記号フォールバック）。SSR/UR は常にキラ、他はガチャで一定確率のキラ版あり",
+  "rarities": {
+    "R":   { "name": "R",   "rate": 0.60, "stars": 2, "bonus": { "exp": 5,  "coin": 0,  "gauge": 0 },  "kira": false },
+    "SR":  { "name": "SR",  "rate": 0.28, "stars": 3, "bonus": { "exp": 10, "coin": 5,  "gauge": 5 },  "kira": false },
+    "SSR": { "name": "SSR", "rate": 0.10, "stars": 4, "bonus": { "exp": 15, "coin": 10, "gauge": 10 }, "kira": true },
+    "UR":  { "name": "UR",  "rate": 0.02, "stars": 5, "bonus": { "exp": 25, "coin": 20, "gauge": 20 }, "kira": true }
+  },
+  "foilRate": 0.12,
+  "cards": [
+    { "id": "koharu_r",    "char": "koharu",  "rarity": "R",   "title": "駆け出しの歩",     "pose": "default", "flavor": "一歩ずつでいい。前にさえ進めば。" },
+    { "id": "koharu_sr",   "char": "koharu",  "rarity": "SR",  "title": "桜並木の一歩",     "pose": "smile",   "flavor": "花びらの舞う道を、あなたと歩く。" },
+    { "id": "koharu_ssr",  "char": "koharu",  "rarity": "SSR", "title": "春風の駒姫",       "pose": "battle",  "flavor": "歩は、成れば金にだってなれる！" },
+    { "id": "koharu_ur",   "char": "koharu",  "rarity": "UR",  "title": "と金の輝き",       "pose": "special", "flavor": "一番小さな駒が、一番まぶしく輝いた日。", "storyReward": true },
+    { "id": "setsuna_r",   "char": "setsuna", "rarity": "R",   "title": "月下の読み手",     "pose": "default", "flavor": "静寂こそ、最良の思考の友。" },
+    { "id": "setsuna_sr",  "char": "setsuna", "rarity": "SR",  "title": "対角の旋律",       "pose": "smile",   "flavor": "斜めに走る光の軌跡。" },
+    { "id": "setsuna_ssr", "char": "setsuna", "rarity": "SSR", "title": "竜馬の月蝕",       "pose": "battle",  "flavor": "月が欠けるとき、盤上の全てが見える。" },
+    { "id": "tsubasa_r",   "char": "tsubasa", "rarity": "R",   "title": "一直線の烈火",     "pose": "default", "flavor": "迷ったら攻めろ！" },
+    { "id": "tsubasa_sr",  "char": "tsubasa", "rarity": "SR",  "title": "振り飛車ファイター", "pose": "smile", "flavor": "飛車を振る瞬間が、一番ワクワクする。" },
+    { "id": "tsubasa_ssr", "char": "tsubasa", "rarity": "SSR", "title": "紅蓮の龍王",       "pose": "battle",  "flavor": "龍となりて、天を焦がせ。" },
+    { "id": "yuzuha_r",    "char": "yuzuha",  "rarity": "R",   "title": "おずおず桂馬",     "pose": "default", "flavor": "ぴょん…と、小さく跳ねてみる。" },
+    { "id": "yuzuha_sr",   "char": "yuzuha",  "rarity": "SR",  "title": "風渡る跳躍",       "pose": "smile",   "flavor": "誰も越えられない壁も、跳び越えて。" },
+    { "id": "yuzuha_ssr",  "char": "yuzuha",  "rarity": "SSR", "title": "翠嵐の奇襲",       "pose": "battle",  "flavor": "両取りの風が、盤を吹き抜ける。" },
+    { "id": "kogane_r",    "char": "kogane",  "rarity": "R",   "title": "縁側のお姉さん",   "pose": "default", "flavor": "お茶が入りましたよ。" },
+    { "id": "kogane_sr",   "char": "kogane",  "rarity": "SR",  "title": "黄金の城壁",       "pose": "smile",   "flavor": "玉の隣は、わたしの特等席。" },
+    { "id": "kogane_ssr",  "char": "kogane",  "rarity": "SSR", "title": "金色の守護女神",   "pose": "battle",  "flavor": "守りきること。それが最高の攻め。" },
+    { "id": "ciel_r",      "char": "ciel",    "rarity": "R",   "title": "銀のお嬢様",       "pose": "default", "flavor": "ごきげんよう。…見てないで座りなさい。" },
+    { "id": "ciel_sr",     "char": "ciel",    "rarity": "SR",  "title": "千鳥の舞踏会",     "pose": "smile",   "flavor": "銀は千鳥に。ステップは優雅に。" },
+    { "id": "ciel_ssr",    "char": "ciel",    "rarity": "SSR", "title": "銀氷の女王",       "pose": "battle",  "flavor": "凍てつく一手を、あなたに。" },
+    { "id": "rin_r",       "char": "rin",     "rarity": "R",   "title": "一本気な槍",       "pose": "default", "flavor": "前へ。ただ前へ。" },
+    { "id": "rin_sr",      "char": "rin",     "rarity": "SR",  "title": "紫の閃光",         "pose": "smile",   "flavor": "端攻めは、雷のように。" },
+    { "id": "rin_ssr",     "char": "rin",     "rarity": "SSR", "title": "雷槍・貫",         "pose": "battle",  "flavor": "一直線の覚悟が、盤を貫く。" },
+    { "id": "tiara_sr",    "char": "tiara",   "rarity": "SR",  "title": "星盤の女王",       "pose": "default", "flavor": "跪きなさい。…冗談よ。" },
+    { "id": "tiara_ssr",   "char": "tiara",   "rarity": "SSR", "title": "封じられた星",     "pose": "smile",   "flavor": "ひとりで守り続けた、81の星。" },
+    { "id": "tiara_ur",    "char": "tiara",   "rarity": "UR",  "title": "星冠のティアラ",   "pose": "special", "flavor": "星は再び巡り、女王は微笑む。" },
+    { "id": "stella_r",    "char": "stella",  "rarity": "R",   "title": "星の案内妖精",     "pose": "default", "flavor": "迷ったらステラにおまかせ！" },
+    { "id": "stella_sr",   "char": "stella",  "rarity": "SR",  "title": "きらめきステラ",   "pose": "special", "flavor": "星屑いっぱい、きらっきら！" }
+  ]
+}

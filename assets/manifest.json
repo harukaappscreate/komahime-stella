@@ -1,0 +1,17 @@
+{
+  "_comment": "tools/scan_assets.py で自動生成",
+  "probe": false,
+  "images": [
+    "assets/images/characters/ciel_default.png",
+    "assets/images/characters/kogane_default.png",
+    "assets/images/characters/koharu_default.png",
+    "assets/images/characters/rin_default.png",
+    "assets/images/characters/setsuna_default.png",
+    "assets/images/characters/stella_default.png",
+    "assets/images/characters/tiara_default.png",
+    "assets/images/characters/tsubasa_default.png",
+    "assets/images/characters/yuzuha_default.png"
+  ],
+  "bgm": [],
+  "sfx": []
+}
